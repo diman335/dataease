@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ukur arah dan kekuatan hubungan linear antara variabel X dan Y dengan koefisien Pearson dan diagram pencar.">
+  <meta name="theme-color" content="#00142f">
+  <title>Korelasi Pearson — DataEase</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&family=Instrument+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <script>
+    /* Terapkan tema tersimpan sebelum render agar tidak berkedip */
+    (function () {
+      try {
+        var t = localStorage.getItem("dataease.tema");
+        if (!t && window.matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-page="korelasi">
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="DataEase — kembali ke Beranda">
+        <span class="brand__logo"><span class="icon" aria-hidden="true">query_stats</span></span>
+        <span class="brand__text"><span class="brand__name">DataEase</span><span class="brand__tag">Data Made Easy</span></span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Navigasi utama">
+          <a href="index.html">Beranda</a>
+          <a href="deskriptif.html">Deskriptif</a>
+          <a href="frekuensi.html">Frekuensi</a>
+          <a href="korelasi.html" aria-current="page">Korelasi</a>
+          <a href="riwayat.html">Riwayat<span class="nav-count" id="nav-riwayat-count" hidden>0</span></a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" aria-label="Beralih ke tema gelap"><span class="icon" aria-hidden="true">dark_mode</span></button>
+        <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Buka menu navigasi"><span class="icon" aria-hidden="true">menu</span></button>
+      </div>
+    </div>
+  </header>
+  <main id="konten">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <h1 class="headline">Kalkulator Korelasi Pearson</h1>
+          <p class="muted">Analisis arah dan kekuatan hubungan linear antara Variabel X dan Variabel Y (−1 hingga +1) beserta diagram pencar.</p>
+        </div>
+        <span class="badge">Bivariat (X, Y)</span>
+      </div>
+
+      <div class="calc-layout">
+        <section class="card panel-input" aria-labelledby="judul-input">
+          <h2 class="headline-md" id="judul-input">Pasangan Data X &amp; Y</h2>
+          <form id="calc-form" class="stack" style="gap:16px" novalidate>
+            <div class="pair-wrap">
+              <table class="pair-table">
+                <caption class="sr-only">Tabel input pasangan data X dan Y</caption>
+                <thead><tr><th class="col-no" scope="col">No</th><th scope="col">Variabel X</th><th scope="col">Variabel Y</th><th class="col-act" scope="col"><span class="sr-only">Aksi</span></th></tr></thead>
+                <tbody id="pair-body"></tbody>
+              </table>
+            </div>
+            <div class="btn-row" style="justify-content:space-between;align-items:center">
+              <button type="button" class="btn btn--tonal btn--sm" id="btn-add-row"><span class="icon" aria-hidden="true">add</span><span>Tambah Baris</span></button>
+              <span class="field__hint"><span id="pair-count">6</span> baris</span>
+            </div>
+            <span class="field__hint">Minimal 2 pasangan data. Baris yang sepenuhnya kosong diabaikan. Nilai X atau Y tidak boleh konstan (semua sama).</span>
+            <div class="form-errors" id="form-errors" role="alert" hidden></div>
+            <div class="btn-row btn-row--grow">
+              <button type="submit" class="btn"><span class="icon" aria-hidden="true">calculate</span><span>Hitung Korelasi</span></button>
+              <button type="button" class="btn btn--outline" id="btn-sample"><span class="icon" aria-hidden="true">science</span><span>Contoh Data</span></button>
+              <button type="button" class="btn btn--outline" id="btn-reset"><span class="icon" aria-hidden="true">restart_alt</span><span>Reset</span></button>
+            </div>
+          </form>
+        </section>
+
+        <section class="results" id="hasil" aria-live="polite" aria-label="Hasil perhitungan">
+          <div class="empty-state"><span class="icon" aria-hidden="true">insights</span><h2 class="title-md">Hasil perhitungan akan tampil di sini</h2><p>Isi data di panel input, lalu tekan tombol hitung. Atau coba tombol “Contoh Data”.</p></div>
+        </section>
+      </div>
+
+      <details class="card guide" style="margin-top:24px">
+        <summary><span>Panduan Penggunaan &amp; Rumus Pearson</span><span class="icon" aria-hidden="true">expand_more</span></summary>
+        <div class="guide__body">
+          <ol>
+            <li>Isi pasangan nilai X dan Y pada setiap baris. Jumlah observasi X dan Y harus sama (setiap baris harus lengkap).</li>
+            <li>Gunakan <strong>Tambah Baris</strong> untuk menambah pasangan data (maksimal 200).</li>
+            <li>Tekan <strong>Hitung Korelasi</strong> untuk melihat r, arah, kekuatan, dan diagram pencar.</li>
+            <li>Atau unggah file CSV/Excel (XLSX/XLS) yang memiliki dua kolom angka, lalu pilih kolom untuk X dan Y.</li>
+          </ol>
+          <span class="formula">r = Σ(x − x̄)(y − ȳ) / √[ Σ(x − x̄)² × Σ(y − ȳ)² ]</span>
+          <p>Kekuatan hubungan menurut |r|: &lt; 0,2 sangat lemah; 0,2–0,39 lemah; 0,4–0,59 sedang; 0,6–0,79 kuat; ≥ 0,8 sangat kuat. Nilai r positif berarti searah, negatif berarti berlawanan arah.</p>
+          <p>Ingat: korelasi tidak sama dengan sebab-akibat.</p>
+        </div>
+      </details>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>DataEase — Statistical Calculation Assistant (“Data Made Easy”)</p>
+      <small>Proyek Akhir Pemrograman Website • HTML5, CSS3 &amp; Vanilla JS</small>
+    </div>
+  </footer>
+  <script src="js/script.js?v=2></script>
+</body>
+</html>

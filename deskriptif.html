@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hitung mean, median, modus, varians, dan standar deviasi data tunggal beserta grafik dan interpretasi.">
+  <meta name="theme-color" content="#00142f">
+  <title>Statistika Deskriptif — DataEase</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&family=Instrument+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <script>
+    /* Terapkan tema tersimpan sebelum render agar tidak berkedip */
+    (function () {
+      try {
+        var t = localStorage.getItem("dataease.tema");
+        if (!t && window.matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-page="deskriptif">
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="DataEase — kembali ke Beranda">
+        <span class="brand__logo"><span class="icon" aria-hidden="true">query_stats</span></span>
+        <span class="brand__text"><span class="brand__name">DataEase</span><span class="brand__tag">Data Made Easy</span></span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Navigasi utama">
+          <a href="index.html">Beranda</a>
+          <a href="deskriptif.html" aria-current="page">Deskriptif</a>
+          <a href="frekuensi.html">Frekuensi</a>
+          <a href="korelasi.html">Korelasi</a>
+          <a href="riwayat.html">Riwayat<span class="nav-count" id="nav-riwayat-count" hidden>0</span></a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" aria-label="Beralih ke tema gelap"><span class="icon" aria-hidden="true">dark_mode</span></button>
+        <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Buka menu navigasi"><span class="icon" aria-hidden="true">menu</span></button>
+      </div>
+    </div>
+  </header>
+  <main id="konten">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <h1 class="headline">Kalkulator Statistika Deskriptif</h1>
+          <p class="muted">Hitung ukuran pemusatan dan penyebaran data tunggal secara otomatis beserta visualisasi dan interpretasi.</p>
+        </div>
+        <span class="badge">Data Tunggal</span>
+      </div>
+
+      <div class="calc-layout">
+        <section class="card panel-input" aria-labelledby="judul-input">
+          <h2 class="headline-md" id="judul-input">Masukkan Data Numerik</h2>
+          <form id="calc-form" class="stack" style="gap:16px" novalidate>
+            <div class="field">
+              <label class="field__label" for="data-input">Daftar Nilai (Koma atau Baris Baru)</label>
+              <textarea class="textarea" id="data-input" name="data" rows="5" placeholder="Contoh: 72, 78, 80, 82, 85" spellcheck="false" autocomplete="off" aria-describedby="data-hint live-count"></textarea>
+              <span class="field__hint" id="data-hint">Pisahkan angka dengan koma (,) atau baris baru. Gunakan titik (.) untuk desimal. Tekan Ctrl + Enter untuk menghitung.</span>
+              <div class="live-count" id="live-count" aria-live="polite"></div>
+            </div>
+            <fieldset>
+              <legend>Jenis Varians &amp; Standar Deviasi</legend>
+              <div class="option-grid">
+                <label class="radio-card"><input type="radio" name="mode" value="sampel" checked><span>Sampel (n − 1)</span></label>
+                <label class="radio-card"><input type="radio" name="mode" value="populasi"><span>Populasi (n)</span></label>
+              </div>
+            </fieldset>
+            <div class="form-errors" id="form-errors" role="alert" hidden></div>
+            <div class="btn-row btn-row--grow">
+              <button type="submit" class="btn"><span class="icon" aria-hidden="true">calculate</span><span>Hitung Statistika</span></button>
+              <button type="button" class="btn btn--outline" id="btn-sample"><span class="icon" aria-hidden="true">science</span><span>Contoh Data</span></button>
+              <button type="button" class="btn btn--outline" id="btn-reset"><span class="icon" aria-hidden="true">restart_alt</span><span>Reset</span></button>
+            </div>
+          </form>
+        </section>
+
+        <section class="results" id="hasil" aria-live="polite" aria-label="Hasil perhitungan">
+          <div class="empty-state"><span class="icon" aria-hidden="true">insights</span><h2 class="title-md">Hasil perhitungan akan tampil di sini</h2><p>Isi data di panel input, lalu tekan tombol hitung. Atau coba tombol “Contoh Data”.</p></div>
+        </section>
+      </div>
+
+      <details class="card guide" style="margin-top:24px">
+        <summary><span>Panduan Penggunaan &amp; Rumus</span><span class="icon" aria-hidden="true">expand_more</span></summary>
+        <div class="guide__body">
+          <ol>
+            <li>Ketik atau tempel data angka (dipisahkan koma atau baris baru).</li>
+            <li>Pilih <strong>Sampel (n − 1)</strong> jika data hanya cuplikan dari populasi, atau <strong>Populasi (n)</strong> jika data mencakup seluruh populasi.</li>
+            <li>Tekan <strong>Hitung Statistika</strong>, lalu simpan ke riwayat atau ekspor ke PDF.</li>
+            <li>Atau klik <strong>Pilih berkas</strong> untuk mengunggah file CSV atau Excel (XLSX/XLS), lalu pilih kolom yang berisi data.</li>
+          </ol>
+          <span class="formula">Mean: x̄ = Σx / n</span>
+          <span class="formula">Median: nilai tengah data terurut (rata-rata dua nilai tengah jika n genap)</span>
+          <span class="formula">Varians: s² = Σ(x − x̄)² / (n − 1)  |  σ² = Σ(x − μ)² / n</span>
+          <span class="formula">Standar deviasi: s = √s²</span>
+          <p>Modus adalah nilai yang paling sering muncul. Jika semua nilai muncul sekali, data dianggap tidak memiliki modus.</p>
+        </div>
+      </details>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>DataEase — Statistical Calculation Assistant (“Data Made Easy”)</p>
+      <small>Proyek Akhir Pemrograman Website • HTML5, CSS3 &amp; Vanilla JS</small>
+    </div>
+  </footer>
+  <script src="js/script.js?v=2></script>
+</body>
+</html>

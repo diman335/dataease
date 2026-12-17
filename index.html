@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DataEase: kalkulator statistika deskriptif, distribusi frekuensi, dan korelasi Pearson untuk pelajar dan mahasiswa.">
+  <meta name="theme-color" content="#00142f">
+  <title>DataEase — Statistical Calculation Assistant</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&family=Instrument+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <script>
+    /* Terapkan tema tersimpan sebelum render agar tidak berkedip */
+    (function () {
+      try {
+        var t = localStorage.getItem("dataease.tema");
+        if (!t && window.matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-page="beranda">
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="DataEase — kembali ke Beranda">
+        <span class="brand__logo"><span class="icon" aria-hidden="true">query_stats</span></span>
+        <span class="brand__text"><span class="brand__name">DataEase</span><span class="brand__tag">Data Made Easy</span></span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Navigasi utama">
+          <a href="index.html" aria-current="page">Beranda</a>
+          <a href="deskriptif.html">Deskriptif</a>
+          <a href="frekuensi.html">Frekuensi</a>
+          <a href="korelasi.html">Korelasi</a>
+          <a href="riwayat.html">Riwayat<span class="nav-count" id="nav-riwayat-count" hidden>0</span></a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" aria-label="Beralih ke tema gelap"><span class="icon" aria-hidden="true">dark_mode</span></button>
+        <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Buka menu navigasi"><span class="icon" aria-hidden="true">menu</span></button>
+      </div>
+    </div>
+  </header>
+  <main id="konten">
+    <div class="container">
+      <section class="hero" id="beranda" aria-labelledby="judul-hero">
+        <div class="hero__copy">
+          <span class="badge"><span class="icon" aria-hidden="true">school</span>Statistical Calculation Assistant</span>
+          <h1 class="display" id="judul-hero">Olah Data Statistika Lebih Cepat, Akurat, dan Mudah Dipahami</h1>
+          <p>DataEase membantu pelajar dan mahasiswa menghitung statistika deskriptif, menyusun tabel distribusi frekuensi, hingga menganalisis korelasi Pearson lengkap dengan grafik dan ekspor PDF.</p>
+          <div class="btn-row">
+            <a class="btn btn--lg" href="#kalkulator"><span class="icon" aria-hidden="true">calculate</span><span>Mulai Menghitung</span></a>
+            <a class="btn btn--lg btn--outline" href="riwayat.html"><span class="icon" aria-hidden="true">history</span><span>Lihat Riwayat</span></a>
+          </div>
+        </div>
+        <aside class="card" aria-labelledby="judul-demo">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px">
+            <h2 class="title-md" id="judul-demo">Contoh Ringkasan Data</h2>
+            <span class="badge" id="demo-n">n = 10</span>
+          </div>
+          <div class="metric-grid" style="grid-template-columns:1fr 1fr;margin-bottom:12px">
+            <div class="metric"><span class="metric__label">Mean (Rata-rata)</span><span class="metric__value" id="demo-mean">84.70</span></div>
+            <div class="metric"><span class="metric__label">Standar Deviasi</span><span class="metric__value metric__value--accent" id="demo-sd">6.95</span></div>
+          </div>
+          <div><div class="chart" id="demo-chart" data-chart="0"></div></div>
+        </aside>
+      </section>
+
+      <section class="section" id="kalkulator" aria-labelledby="judul-kalkulator">
+        <div class="section__head">
+          <h2 class="headline" id="judul-kalkulator">Pilih Kalkulator Statistika</h2>
+          <p class="muted">Tiga modul utama yang dirancang sesuai kebutuhan praktikum dan tugas kuliah statistika dasar.</p>
+        </div>
+        <div class="feature-grid">
+        <a class="card feature-card" href="deskriptif.html">
+          <span class="feature-card__icon"><span class="icon" aria-hidden="true">analytics</span></span>
+          <h3 class="headline-md">Statistika Deskriptif</h3>
+          <p>Hitung mean, median, modus, min, max, rentang, varians, dan standar deviasi untuk data sampel maupun populasi.</p>
+          <span class="feature-card__cta">Buka Kalkulator <span class="icon" aria-hidden="true">arrow_forward</span></span>
+        </a>
+        <a class="card feature-card" href="frekuensi.html">
+          <span class="feature-card__icon"><span class="icon" aria-hidden="true">bar_chart</span></span>
+          <h3 class="headline-md">Distribusi Frekuensi</h3>
+          <p>Susun tabel distribusi frekuensi &amp; kumulatif otomatis menggunakan aturan Sturges atau jumlah kelas manual, lengkap dengan histogram.</p>
+          <span class="feature-card__cta">Buka Kalkulator <span class="icon" aria-hidden="true">arrow_forward</span></span>
+        </a>
+        <a class="card feature-card" href="korelasi.html">
+          <span class="feature-card__icon"><span class="icon" aria-hidden="true">scatter_plot</span></span>
+          <h3 class="headline-md">Korelasi Pearson</h3>
+          <p>Ukur arah dan kekuatan hubungan linear antara variabel X dan Y (−1 hingga +1) beserta diagram pencar.</p>
+          <span class="feature-card__cta">Buka Kalkulator <span class="icon" aria-hidden="true">arrow_forward</span></span>
+        </a>
+        </div>
+      </section>
+
+      <section class="section" id="riwayat-terakhir" aria-labelledby="judul-terakhir" hidden>
+        <div class="section__head">
+          <h2 class="headline" id="judul-terakhir">Perhitungan Terakhir</h2>
+          <p class="muted">Tiga riwayat terbaru dari perangkat ini. <a href="riwayat.html">Lihat semua</a>.</p>
+        </div>
+        <ul class="recent-list" id="recent-list"></ul>
+      </section>
+
+      <section class="section" aria-labelledby="judul-keunggulan">
+        <div class="section__head">
+          <h2 class="headline" id="judul-keunggulan">Mengapa Menggunakan DataEase?</h2>
+        </div>
+        <div class="perk-grid">
+        <div class="perk"><span class="icon" aria-hidden="true">bolt</span><h3 class="title-md">Cepat &amp; Client-Side</h3><p>Seluruh perhitungan berjalan langsung di browser tanpa perlu login atau koneksi server.</p></div>
+        <div class="perk"><span class="icon" aria-hidden="true">menu_book</span><h3 class="title-md">Interpretasi Sederhana</h3><p>Setiap angka disertai penjelasan bahasa sehari-hari agar mudah dipahami pemula.</p></div>
+        <div class="perk"><span class="icon" aria-hidden="true">history</span><h3 class="title-md">Riwayat Otomatis</h3><p>Simpan hasil perhitungan di localStorage dan buka kembali kapan saja dibutuhkan.</p></div>
+        <div class="perk"><span class="icon" aria-hidden="true">picture_as_pdf</span><h3 class="title-md">Siap Ekspor PDF</h3><p>Cetak laporan rapi berisi input, tabel, grafik, dan interpretasi dalam satu klik.</p></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>DataEase — Statistical Calculation Assistant (“Data Made Easy”)</p>
+      <small>Proyek Akhir Pemrograman Website • HTML5, CSS3 &amp; Vanilla JS</small>
+    </div>
+  </footer>
+  <script src="js/script.js?v=2></script>
+</body>
+</html>

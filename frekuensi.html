@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Susun tabel distribusi frekuensi dan frekuensi kumulatif dengan aturan Sturges atau jumlah kelas manual, lengkap dengan histogram.">
+  <meta name="theme-color" content="#00142f">
+  <title>Distribusi Frekuensi — DataEase</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&family=Instrument+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <script>
+    /* Terapkan tema tersimpan sebelum render agar tidak berkedip */
+    (function () {
+      try {
+        var t = localStorage.getItem("dataease.tema");
+        if (!t && window.matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-page="frekuensi">
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="DataEase — kembali ke Beranda">
+        <span class="brand__logo"><span class="icon" aria-hidden="true">query_stats</span></span>
+        <span class="brand__text"><span class="brand__name">DataEase</span><span class="brand__tag">Data Made Easy</span></span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Navigasi utama">
+          <a href="index.html">Beranda</a>
+          <a href="deskriptif.html">Deskriptif</a>
+          <a href="frekuensi.html" aria-current="page">Frekuensi</a>
+          <a href="korelasi.html">Korelasi</a>
+          <a href="riwayat.html">Riwayat<span class="nav-count" id="nav-riwayat-count" hidden>0</span></a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" aria-label="Beralih ke tema gelap"><span class="icon" aria-hidden="true">dark_mode</span></button>
+        <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Buka menu navigasi"><span class="icon" aria-hidden="true">menu</span></button>
+      </div>
+    </div>
+  </header>
+  <main id="konten">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <h1 class="headline">Kalkulator Distribusi Frekuensi</h1>
+          <p class="muted">Kelompokkan data numerik ke dalam interval kelas non-tumpang tindih lengkap dengan frekuensi kumulatif dan histogram.</p>
+        </div>
+        <span class="badge">Aturan Sturges</span>
+      </div>
+
+      <div class="calc-layout">
+        <section class="card panel-input" aria-labelledby="judul-input">
+          <h2 class="headline-md" id="judul-input">Masukkan Data Numerik</h2>
+          <form id="calc-form" class="stack" style="gap:16px" novalidate>
+            <div class="field">
+              <label class="field__label" for="data-input">Daftar Nilai (Koma atau Baris Baru)</label>
+              <textarea class="textarea" id="data-input" name="data" rows="5" placeholder="Contoh: 52, 55, 58, 60, 62, 65" spellcheck="false" autocomplete="off" aria-describedby="data-hint live-count"></textarea>
+              <span class="field__hint" id="data-hint">Masukkan minimal 2 angka yang dipisahkan koma (,) atau baris baru. Gunakan titik (.) untuk desimal.</span>
+              <div class="live-count" id="live-count" aria-live="polite"></div>
+            </div>
+            <fieldset>
+              <legend>Penentuan Jumlah Kelas (k)</legend>
+              <div class="option-grid">
+                <label class="radio-card"><input type="radio" name="kmode" value="auto" checked><span>Otomatis (Sturges)</span></label>
+                <label class="radio-card"><input type="radio" name="kmode" value="manual"><span>Manual</span></label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label class="field__label" for="k-manual">Jumlah Kelas Manual</label>
+              <input class="input" type="number" id="k-manual" name="k" min="2" max="20" step="1" inputmode="numeric" placeholder="2 – 20" aria-describedby="k-hint">
+              <span class="field__hint" id="k-hint">Aktif jika memilih mode Manual (rentang 2–20 kelas).</span>
+            </div>
+            <div class="form-errors" id="form-errors" role="alert" hidden></div>
+            <div class="btn-row btn-row--grow">
+              <button type="submit" class="btn"><span class="icon" aria-hidden="true">calculate</span><span>Hitung Distribusi</span></button>
+              <button type="button" class="btn btn--outline" id="btn-sample"><span class="icon" aria-hidden="true">science</span><span>Contoh Data</span></button>
+              <button type="button" class="btn btn--outline" id="btn-reset"><span class="icon" aria-hidden="true">restart_alt</span><span>Reset</span></button>
+            </div>
+          </form>
+        </section>
+
+        <section class="results" id="hasil" aria-live="polite" aria-label="Hasil perhitungan">
+          <div class="empty-state"><span class="icon" aria-hidden="true">insights</span><h2 class="title-md">Hasil perhitungan akan tampil di sini</h2><p>Isi data di panel input, lalu tekan tombol hitung. Atau coba tombol “Contoh Data”.</p></div>
+        </section>
+      </div>
+
+      <details class="card guide" style="margin-top:24px">
+        <summary><span>Panduan Penggunaan &amp; Rumus Sturges</span><span class="icon" aria-hidden="true">expand_more</span></summary>
+        <div class="guide__body">
+          <ol>
+            <li>Masukkan data numerik minimal 2 angka.</li>
+            <li>Pilih jumlah kelas otomatis (Sturges) atau tentukan sendiri 2–20 kelas.</li>
+            <li>Tekan <strong>Hitung Distribusi</strong> untuk melihat tabel, histogram, dan interpretasi.</li>
+            <li>Atau klik <strong>Pilih berkas</strong> untuk mengunggah file CSV atau Excel (XLSX/XLS), lalu pilih kolom yang berisi data.</li>
+          </ol>
+          <span class="formula">Sturges: k = 1 + 3,322 × log₁₀(n)  (dibulatkan)</span>
+          <span class="formula">Rentang: R = nilai maks − nilai min</span>
+          <span class="formula">Panjang interval: i = ⌈ (R + satuan data) / k ⌉</span>
+          <p>Satuan data adalah 1 untuk bilangan bulat, 0,1 untuk data satu desimal, dan seterusnya. Dengan begitu batas atas satu kelas selalu berbeda satu satuan dari batas bawah kelas berikutnya, dan nilai maksimum pasti tercakup. Frekuensi kumulatif (fk) adalah jumlah frekuensi kelas tersebut dan semua kelas sebelumnya.</p>
+        </div>
+      </details>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>DataEase — Statistical Calculation Assistant (“Data Made Easy”)</p>
+      <small>Proyek Akhir Pemrograman Website • HTML5, CSS3 &amp; Vanilla JS</small>
+    </div>
+  </footer>
+  <script src="js/script.js?v=2></script>
+</body>
+</html>
